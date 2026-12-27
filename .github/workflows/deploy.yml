@@ -1,4 +1,4 @@
-name: Deploy standalone New Year experience
+name: Deploy Noche de Diciembre
 
 on:
   push:
@@ -11,25 +11,25 @@ permissions:
   id-token: write
 
 concurrency:
-  group: new-year-standalone-pages
+  group: noche-de-diciembre-pages
   cancel-in-progress: true
 
 jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}experience/
+      url: ${{ steps.deployment.outputs.page_url }}noche-de-diciembre/
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Assemble standalone site in a fresh URL path
+      - name: Assemble the standalone experience
         run: |
           rm -rf _site
-          mkdir -p _site/experience/assets
-          cp experience/index.html experience/styles-*.css experience/script.js experience/favicon.svg _site/experience/
-          cp recuerdo-collage.webp navidad-sambil.webp manos-entrelazadas.webp poster-recuerdo.webp video-recuerdo.mp4 _site/experience/assets/
+          mkdir -p _site/noche-de-diciembre/assets
+          cp noche-de-diciembre/index.html noche-de-diciembre/styles.css noche-de-diciembre/motion.js noche-de-diciembre/favicon.svg _site/noche-de-diciembre/
+          cp navidad-sambil.webp recuerdo-collage.webp manos-entrelazadas.webp poster-recuerdo.webp video-recuerdo.mp4 _site/noche-de-diciembre/assets/
           touch _site/.nojekyll
           cat > _site/index.html <<'EOF'
           <!doctype html>
@@ -37,17 +37,12 @@ jobs:
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1">
-            <meta http-equiv="refresh" content="0; url=./experience/">
-            <link rel="canonical" href="./experience/">
+            <meta http-equiv="refresh" content="0; url=./noche-de-diciembre/">
+            <link rel="canonical" href="./noche-de-diciembre/">
             <title>Feliz Año Nuevo 2027</title>
-            <style>
-              html,body{min-height:100%;margin:0;background:#131311;color:#e3e7d7;font:16px Arial,sans-serif}
-              main{min-height:100svh;display:grid;place-items:center;padding:24px;text-align:center}
-              a{color:#d6a184}
-            </style>
           </head>
-          <body>
-            <main><p>La experiencia continúa en <a href="./experience/">Feliz Año Nuevo 2027</a>.</p></main>
+          <body style="margin:0;min-height:100vh;background:#101b17;color:#f0e8d9;font:16px Georgia,serif;display:grid;place-items:center">
+            <p>La experiencia de Navidad y Fin de Año está en <a style="color:#d5bd88" href="./noche-de-diciembre/">Feliz Año Nuevo 2027</a>.</p>
           </body>
           </html>
           EOF
