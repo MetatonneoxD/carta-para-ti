@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+*.tsbuildinfo
+.env*
+!.env.example
+public/media/recuerdo.mp4
+public/media/poster.webp
