@@ -1,78 +1,106 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#211d1a">
-<meta name="description" content="Una carta para despedir el año, agradecer los recuerdos y recibir 2027 con cariño.">
-<meta property="og:title" content="Un año guardado en una carta">
-<meta property="og:description" content="Un pequeño lugar para guardar lo que vivimos y abrirle la puerta a todo lo que viene.">
-<meta property="og:image" content="./poster-recuerdo.webp">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<title>Un año guardado en una carta</title>
-<style>
-:root{--ink:#332928;--night:#211d1a;--wine:#64292f;--paper:#f2e9dc;--beige:#a3977c;--sage:#7f8b78;--rose:#bf8a6c;--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;scroll-behavior:smooth}
-*{box-sizing:border-box}body{margin:0;min-width:320px;overflow-x:hidden;background:var(--night);color:var(--paper);font-family:var(--sans)}a{color:inherit;text-decoration:none}button{font:inherit}button:focus-visible,a:focus-visible,video:focus-visible{outline:2px solid var(--rose);outline-offset:4px}img,video{display:block;max-width:100%}::selection{background:#bf8a6c66;color:var(--ink)}
-.progress{position:fixed;z-index:30;top:0;left:0;height:3px;width:100%;background:var(--rose);transform:scaleX(0);transform-origin:left}
-.skip{position:absolute;top:-100px;left:10px;padding:12px;background:var(--paper);color:var(--ink)}.skip:focus{top:10px;z-index:40}
-header{position:absolute;z-index:5;top:0;left:0;width:100%;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,6vw,90px);border-bottom:1px solid #f2e9dc1c}
-.brand{display:flex;align-items:center;gap:10px;font:600 23px var(--serif)}.brand b{display:grid;place-items:center;width:31px;height:31px;border:1px solid #bf8a6c88;border-radius:50%;font:18px var(--serif);color:#d8b99b}
-nav{display:flex;gap:clamp(16px,3vw,42px);color:#ded2c1c9;font-size:9px;letter-spacing:.16em;text-transform:uppercase}nav a:hover{color:white}.date{color:#bcb1a2;font-size:8px;letter-spacing:.2em}
-.hero{position:relative;min-height:max(820px,100svh);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:3vw;padding:130px clamp(28px,8vw,140px) 110px;overflow:hidden;background:radial-gradient(ellipse at 78% 52%,#64292f42,transparent 39%),radial-gradient(ellipse at 16% 12%,#a3977c1c,transparent 33%),var(--night)}
-.hero:before{position:absolute;inset:22px;border:1px solid #d8c6aa20;content:"";pointer-events:none}.grain{position:absolute;inset:0;opacity:.12;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
-.copy{position:relative;z-index:1;max-width:660px}.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 25px;color:#c49a7f;font-size:8px;letter-spacing:.22em;text-transform:uppercase}.eyebrow:before,.eyebrow:after{width:22px;height:1px;background:#a96c60;content:""}
-h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.04em}h1{margin:0;font-size:clamp(58px,7.2vw,110px);line-height:.93}h1 em,.accent{color:#d3a58b;font-weight:400}.lead{max-width:430px;margin:28px 0 0;color:#bcb1a4;font-size:13px;line-height:1.9}.meta{display:flex;align-items:center;gap:13px;margin-top:42px;color:#8f8579;font-size:7px;letter-spacing:.18em}.meta i{width:3px;height:3px;background:var(--rose);border-radius:50%}
-.stage{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;perspective:1200px}.halo{position:absolute;top:45%;width:min(34vw,440px);aspect-ratio:1;border:1px solid #c59b7a28;border-radius:50%;transform:translateY(-50%)}.halo:before,.halo:after{position:absolute;inset:18px;border:1px solid #c59b7a17;border-radius:50%;content:""}.halo:after{inset:42px}
-.envelope{position:relative;width:min(100%,510px);aspect-ratio:1.48;margin-top:25px;filter:drop-shadow(0 35px 38px #0b080655);transform-style:preserve-3d}.back{position:absolute;inset:0;background:#c7b59a}.letter-slip{position:absolute;z-index:1;top:8%;left:9%;width:82%;height:88%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px;color:#7c3338;background:#f1e8db;box-shadow:0 4px 16px #261e1833;transition:transform .9s cubic-bezier(.2,.8,.2,1) .15s}.letter-slip span{font-size:7px;letter-spacing:.19em}.letter-slip b{font:36px var(--serif)}.front{position:absolute;z-index:3;inset:0;background:linear-gradient(145deg,#d8c8af,#c5b294);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}.flap{position:absolute;z-index:5;inset:0 0 auto;height:70%;background:linear-gradient(155deg,#e8d9c3,#cbb99d);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .9s cubic-bezier(.2,.7,.15,1),opacity .4s ease .45s}
-.seal{position:absolute;z-index:8;top:49%;left:50%;display:grid;width:76px;aspect-ratio:1;place-items:center;border:1px solid #d48b7966;border-radius:50%;color:#f0c9b0;background:radial-gradient(circle at 35% 28%,#a64d4b,#742a31 70%);box-shadow:inset 0 2px 5px #f4c4a566,inset 0 -4px 8px #46151b55,0 8px 20px #4d202655;transform:translate(-50%,-50%);cursor:pointer;transition:transform .3s,opacity .3s}.seal:before{position:absolute;inset:7px;border:1px solid #f0c7a655;border-radius:50%;content:""}.seal span{font:34px var(--serif)}.seal:hover{transform:translate(-50%,-50%) scale(1.07) rotate(-5deg)}.stage.open .flap{opacity:0;transform:rotateX(180deg)}.stage.open .letter-slip{transform:translateY(-23%)}.stage.open .seal{opacity:0;transform:translate(-50%,-50%) scale(1.5);pointer-events:none}.hint{margin:25px 0 0;color:#b0a294;font-size:8px;letter-spacing:.15em;text-transform:uppercase}
-.open-link{position:absolute;right:clamp(28px,8vw,140px);bottom:115px;padding:0 0 8px;border:0;border-bottom:1px solid #b68d6c77;color:#e5d8c7;background:none;font-size:9px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}.foot{position:absolute;right:clamp(28px,8vw,140px);bottom:34px;left:clamp(28px,8vw,140px);display:flex;justify-content:space-between;color:#766f67;font-size:7px;letter-spacing:.2em}
-.paper{position:relative;padding:clamp(90px,10vw,145px) 24px;background:var(--paper);color:var(--ink)}.paper:before{position:absolute;top:30px;right:5.5%;left:5.5%;height:1px;background:#b9aa9375;content:""}.sheet{position:relative;width:min(100%,790px);margin:auto;padding:clamp(35px,5.5vw,78px) clamp(28px,6vw,84px);border:1px solid #bba98e77;background:linear-gradient(115deg,#fbf7ef,#f5edde 48%,#f0e5d4);box-shadow:0 26px 68px #493a2818}.sheet:before{position:absolute;inset:11px;border:1px solid #b79e7b4d;content:"";pointer-events:none}.sheet-date{display:flex;justify-content:space-between;gap:12px;color:#8f806a;font-size:8px;letter-spacing:.08em}.ornament{display:flex;align-items:center;justify-content:center;gap:16px;margin:42px 0 25px;color:var(--wine)}.ornament i{width:54px;height:1px;background:#b89e7f}.recipient{margin:0 0 24px;color:#82755f;font-size:11px}.recipient strong{color:var(--wine)}.sheet h2{margin:0 0 28px;color:#392c29;font-size:clamp(42px,5.4vw,66px);line-height:.98}.sheet h2 em{color:var(--wine)}.opening,.chapter p{color:#5d5147;font-size:13px;line-height:2}.opening{margin:0 0 54px}.chapters{display:flex;flex-direction:column;gap:46px}.chapter{display:grid;grid-template-columns:38px 1fr;gap:18px}.roman{color:#a06b5c;font:23px var(--serif)}.kicker{margin:0 0 9px;color:#a06b5c;font-size:7px;letter-spacing:.2em;text-transform:uppercase}.chapter h3{margin:0 0 14px;color:#3a2b28;font-size:clamp(26px,3vw,36px);line-height:1.05}.chapter p{margin:0 0 13px}.chapter blockquote{margin:18px 0 0;padding-left:18px;border-left:1px solid #bb8c72;color:#8a675b;font:italic 20px/1.4 var(--serif)}.signoff{margin:62px 0 0 54px;color:#806f5b}.signoff p{margin:0;font:italic 19px var(--serif)}.signoff strong{color:var(--wine);font:italic 32px var(--serif)}.bottommark{margin-top:48px;text-align:center;color:#a3977c;font-size:6px;letter-spacing:.2em}
-.gallery{padding:clamp(90px,11vw,145px) clamp(24px,7vw,105px) 110px;background:#dcd0bd;color:var(--ink)}.gallery-head{max-width:640px;margin:0 auto 55px;text-align:center}.gallery-head .eyebrow{justify-content:center;color:#996958}.pretitle{margin:25px 0 10px;color:#967f6b;font-size:8px;letter-spacing:.18em;text-transform:uppercase}.gallery h2,.film h2{margin:0;font-size:clamp(49px,6vw,78px);line-height:.95}.gallery h2 em,.film h2 em{color:var(--wine)}.gallery-head>p:last-child{max-width:430px;margin:20px auto;color:#716353;font-size:12px;line-height:1.9}.cards{display:grid;max-width:1030px;grid-template-columns:repeat(3,1fr);align-items:start;gap:30px;margin:auto}.card{position:relative;display:flex;flex-direction:column;padding:10px 10px 16px;border:0;background:#f5f0e6;box-shadow:0 8px 22px #493a2826;color:#514238;cursor:zoom-in;transition:transform .35s,box-shadow .35s}.card:nth-child(1){transform:rotate(-1.4deg)}.card:nth-child(2){margin-top:25px;transform:rotate(1.1deg)}.card:nth-child(3){margin-top:6px;transform:rotate(-.8deg)}.card:hover{z-index:2;box-shadow:0 18px 34px #493a2836;transform:rotate(0) translateY(-7px)}.card img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#c8b8a2}.card span{padding:12px 3px 0;font:italic 16px var(--serif);text-align:center}
-.film{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:8vw;padding:clamp(90px,11vw,150px) clamp(28px,9vw,140px);background:#25211e}.film-copy .eyebrow{justify-content:flex-start}.film h2{color:var(--paper)}.film-copy>p:last-child{max-width:320px;color:#b0a395;font-size:12px;line-height:1.9}.film-frame{padding:15px;border:1px solid #a3977c5c;background:#39312a;box-shadow:0 25px 56px #0c0a0866}.film-frame img{width:100%;max-height:450px;object-fit:contain;background:#130f0e}.film-frame video{width:100%;max-height:450px;background:#130f0e}.film-label,.film-footer{display:flex;justify-content:space-between;padding:0 3px 10px;color:#b6a38c;font-size:6px;letter-spacing:.17em}.film-footer{padding:10px 3px 0}
-.wish{position:relative;display:flex;min-height:610px;flex-direction:column;align-items:center;justify-content:center;padding:100px 25px;text-align:center;background:radial-gradient(ellipse at 50% 45%,#7a343b,#64292f 46%,#4e2026)}.wish:before{position:absolute;inset:16px;border:1px solid #eed9c055;content:"";pointer-events:none}.wish h2{max-width:850px;margin:20px 0 0;font-size:clamp(46px,6.5vw,84px);line-height:.97}.wish-copy{max-width:500px;margin:26px auto;color:#e4cfc0;font-size:12px;line-height:2}.wish-mark{margin:28px 0 18px;color:#e0b492;font:26px var(--serif)}.wish-mark i{display:inline-block;width:45px;height:1px;margin:0 12px 7px;background:#d5a08088}.newyear{font:italic 35px var(--serif)}.newyear strong{color:#e9bd9e;font-weight:500}.wish small{margin-top:20px;color:#d5ad93;font-size:7px;letter-spacing:.2em}
-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:27px clamp(25px,7vw,108px);color:#aea294;background:var(--night)}footer b{font:600 18px var(--serif);color:#d4c7b6}footer span{color:#776f65;font-size:6px;letter-spacing:.18em}footer button{border:0;border-bottom:1px solid #8c75635f;padding:8px 0;color:#c5a68d;background:none;font-size:8px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-dialog{width:min(900px,calc(100% - 30px));max-width:none;max-height:calc(100% - 30px);padding:18px;border:1px solid #a3977c66;background:#2b2521;color:var(--paper)}dialog::backdrop{background:#15110ff2;backdrop-filter:blur(8px)}.dlg-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;color:#bda891;font-size:7px;letter-spacing:.18em}.dlg-top button{width:35px;height:35px;border:1px solid #c4ab8b55;border-radius:50%;color:var(--paper);background:#332928;font-size:23px}.dlg-pic{position:relative;display:grid;min-height:200px;place-items:center;padding:8px;background:#1b1715}.dlg-pic img{max-width:100%;max-height:70vh;object-fit:contain}.dlg-pic button{position:absolute;top:50%;width:38px;height:38px;border:1px solid #dec9aa55;border-radius:50%;color:var(--paper);background:#211d1ac9;font:28px var(--serif);transform:translateY(-50%)}.prev{left:8px}.next{right:8px}.dlg-caption{text-align:center;font:italic 22px var(--serif)}.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}
-@media(max-width:760px){header{height:66px;padding:0 20px}nav{display:none}.hero{display:flex;min-height:max(790px,100svh);flex-direction:column;justify-content:center;gap:4px;padding:108px 25px 112px;text-align:center}.hero:before{inset:12px}.copy{max-width:510px}.eyebrow{justify-content:center;margin-bottom:20px;font-size:7px;gap:9px}.hero h1{font-size:clamp(51px,12vw,77px);line-height:.9}.lead{max-width:370px;margin:18px auto 0;font-size:11px}.meta{justify-content:center;margin-top:24px;font-size:6px}.stage{width:100%;padding-top:8px}.halo{width:min(84vw,390px)}.envelope{width:min(100%,430px);margin-top:12px}.seal{width:62px}.hint{margin-top:18px;font-size:7px}.open-link{right:auto;bottom:80px;left:50%;white-space:nowrap;transform:translateX(-50%)}.foot{right:24px;bottom:21px;left:24px;font-size:5px}.paper{padding:78px 14px}.sheet{padding:38px 25px}.sheet:before{inset:7px}.sheet-date{font-size:7px}.sheet h2{font-size:clamp(37px,9vw,52px)}.opening,.chapter p{font-size:12px;line-height:1.9}.chapters{gap:39px}.chapter{grid-template-columns:26px 1fr;gap:12px}.roman{font-size:19px}.chapter h3{font-size:27px}.chapter blockquote{font-size:18px}.signoff{margin:52px 0 0 34px}.gallery{padding:80px 22px}.gallery h2{font-size:clamp(46px,10vw,65px)}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 13px}.card{padding:7px 7px 12px}.card:nth-child(2){margin-top:18px}.card:nth-child(3){grid-column:1/-1;width:65%;justify-self:center}.card span{font-size:14px}.film{grid-template-columns:1fr;gap:32px;padding:82px 23px}.film h2{font-size:clamp(45px,10vw,64px)}.wish{min-height:600px;padding:95px 26px}.wish h2{font-size:clamp(43px,10vw,65px)}.wish-copy{font-size:11px}footer{flex-wrap:wrap;justify-content:center;text-align:center}footer b{width:100%}footer span{width:100%;order:3}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#211d1a">
+  <meta name="description" content="Feliz Año Nuevo 2027">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Feliz Año Nuevo 2027">
+  <meta property="og:image" content="./recuerdo-collage.webp">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <title>Feliz Año Nuevo 2027</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="./main.js" defer></script>
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div><a class="skip" href="#carta">Saltar a la carta</a>
-<header><a class="brand" href="#inicio"><b>♡</b> Una carta</a><nav><a href="#carta">La carta</a><a href="#recuerdos">Recuerdos</a><a href="#video">En movimiento</a><a href="#deseo">Lo que viene</a></nav><span class="date">31 · XII · 2026</span></header>
-<main>
-<section class="hero" id="inicio"><div class="grain"></div><div class="copy reveal"><p class="eyebrow">Una carta para cerrar el año</p><h1>Todo lo que todavía <em>quiero</em><br>vivir contigo.</h1><p class="lead">Un pequeño lugar para guardar lo que vivimos, agradecer lo aprendido y abrirle la puerta a todo lo que viene.</p><div class="meta"><span>PARA LEER SIN PRISA</span><i></i><span>31 DE DICIEMBRE DE 2026</span></div></div>
-<div class="stage reveal"><div class="halo"></div><div class="envelope"><div class="back"></div><div class="letter-slip"><span>UNAS PALABRAS PARA TI</span><b>♡</b><span>CON CARIÑO</span></div><div class="front"></div><div class="flap"></div><button class="seal" aria-label="Romper el sello y abrir la carta"><span>♡</span></button></div><p class="hint">Toca el sello para abrir ↓</p></div>
-<button class="open-link" type="button">Abrir la carta ↗</button><div class="foot"><span>UN RECUERDO HECHO CARTA</span><span>DESLIZA DESPACIO ↓</span></div></section>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#carta">Feliz Año Nuevo</a>
 
-<section class="paper" id="carta"><article class="sheet reveal"><div class="sheet-date"><span>CORRESPONDENCIA ESPECIAL</span><span>31 de diciembre de 2026</span></div><div class="ornament"><i></i><b>♡</b><i></i></div><p class="recipient">Para: <strong>[Nombre de quien recibe]</strong></p><h2>Quiero que sepas<br><em>lo que guardo de este año.</em></h2>
-<p class="opening">Hay años que no se cuentan por los días que pasan, sino por las veces que alguien consigue quedarse en nuestra memoria. Hoy quiero despedir este año recordando lo que vivimos, incluso aquello que nos hizo aprender a querernos mejor.</p>
-<div class="chapters">
-<section class="chapter reveal"><div class="roman">I</div><div><p class="kicker">El principio de todo</p><h3>Hay encuentros que se quedan.</h3><p>Me acuerdo de aquel primer encuentro en el patio, de la primera vez que cruzamos miradas y de cómo, después de un tiempo sin vernos, volver a encontrarte hizo que se me acelerara el corazón. También me da risa recordar aquella caminata larguísima por todo el barrio que terminó siendo por un simple refresco.</p><p>Después llegaron momentos que se volvieron parte de nuestra historia: cuando te presenté a mi familia, nuestra primera ida a la playa y aquella primera vez que te quedaste en casa. Son detalles pequeños, pero siguen teniendo un lugar enorme en mi memoria.</p><blockquote>A veces, lo extraordinario empieza con algo tan pequeño como una mirada.</blockquote></div></section>
-<section class="chapter reveal"><div class="roman">II</div><div><p class="kicker">Las primeras veces</p><h3>Pequeños momentos, grandes recuerdos.</h3><p>Recuerdo también el cumpleaños de mi hermana, nuestra primera fotografía juntos y aquel primer baile. Sin darnos cuenta, fuimos reuniendo instantes que hoy puedo volver a mirar y sentir muy cerca.</p><p>Guardo con especial cariño nuestro primer 24 de diciembre juntos. También me acuerdo de cuánto me dolió tener que viajar lejos y no tenerte cerca. Hay fechas que se quedan con nosotros por todo lo que nos hicieron sentir.</p><blockquote>No necesito que un recuerdo sea perfecto para saber cuánto significa.</blockquote></div></section>
-<section class="chapter reveal"><div class="roman">III</div><div><p class="kicker">Lo que aprendimos</p><h3>También nos tocó aprender.</h3><p>Hubo etapas en las que nos tocó tomar distancia. Cuando nuestros caminos se separaron, me dolió perder la cercanía; hubo errores, problemas y cosas que todavía estamos aprendiendo a comprender. No quiero esconder esa parte de nuestra historia ni fingir que todo fue fácil. Quiero que lo vivido nos ayude a crecer y a tratarnos con más cuidado.</p><p>También guardo con muchísimo cariño aquella Semana Santa que compartimos, porque tu compañía fue una alegría para mí. Quiero que los próximos cumpleaños y las fechas importantes nos encuentren con mejores recuerdos.</p><blockquote>Lo importante no es borrar lo difícil, sino aprender a cuidarnos mejor.</blockquote></div></section>
-<section class="chapter reveal"><div class="roman">IV</div><div><p class="kicker">Lo que valoro hoy</p><h3>Contigo, lo cotidiano también importa.</h3><p>No importa si salimos al cine, a comer, a la piscina o simplemente a dar una vuelta: cuando estoy contigo, esos lugares se convierten en recuerdos. Me gusta acompañarte, verte avanzar y aprender juntos.</p><p>Quiero estar en tus días felices y también en los complicados; escucharte, apoyarte y celebrar cada meta que alcances. Me importa que ambos podamos sentirnos queridos y que nuestra felicidad también encuentre espacio junto a las personas que forman parte de nuestras vidas.</p><blockquote>A veces, el mejor plan es simplemente compartir el camino.</blockquote></div></section>
-<section class="chapter reveal"><div class="roman">V</div><div><p class="kicker">Un deseo para 2027</p><h3>Que todavía nos queden muchos comienzos.</h3><p>Al comenzar 2027, deseo que podamos seguir construyendo un futuro sin dejar de cuidar nuestro presente. Tengo miedos, pero también ilusión. Quiero que encontremos la manera de elegirnos con paciencia, respeto y alegría, y que ambos nos sintamos acompañados.</p><p>Ojalá este nuevo año nos regale más oportunidades para celebrar, hacer planes, conocer lugares, reparar lo que duela y seguir llenando el álbum de momentos. Gracias por cada recuerdo y por cada aprendizaje. Hay muchas cosas que todavía quiero vivir contigo.</p><blockquote>Que lo vivido nos enseñe, que lo bueno nos acompañe y que lo que viene nos encuentre con más ternura.</blockquote></div></section>
-</div><div class="signoff"><p>Con todo mi cariño,</p><strong>[Tu firma]</strong></div><div class="bottommark">FIN DE LA CARTA · INICIO DE OTRO AÑO</div></article></section>
+  <header class="masthead">
+    <a class="masthead-title" href="#inicio" aria-label="Feliz Año Nuevo 2027">
+      <span class="grid-emblem" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span>Feliz Año Nuevo</span>
+    </a>
+    <span class="masthead-year">2027</span>
+  </header>
 
-<section class="gallery" id="recuerdos"><div class="gallery-head reveal"><p class="eyebrow">EL ÁLBUM DE ESTE AÑO</p><p class="pretitle">Algunos instantes</p><h2>Lo bonito también<br><em>merece quedarse.</em></h2><p>Hay fotografías que no necesitan demasiadas palabras. Basta con volver a mirarlas para recordar cómo se sintió ese momento.</p></div><div class="cards">
-<button class="card reveal" data-photo="0" aria-label="Ampliar collage de recuerdos"><img src="./recuerdo-collage.webp" alt="Collage de fotografías de distintos momentos compartidos" loading="lazy" decoding="async"><span>Un año en pequeños fragmentos</span></button>
-<button class="card reveal" data-photo="1" aria-label="Ampliar fotografía de diciembre"><img src="./navidad-sambil.webp" alt="Dos personas compartiendo un momento frente a un árbol navideño" loading="lazy" decoding="async"><span>Una noche entre luces</span></button>
-<button class="card reveal" data-photo="2" aria-label="Ampliar fotografía de manos entrelazadas"><img src="./manos-entrelazadas.webp" alt="Dos manos entrelazadas en un momento compartido" loading="lazy" decoding="async"><span>Seguir caminando juntos</span></button>
-</div></section>
+  <main>
+    <section class="opening-scene" id="inicio">
+      <div class="scene-grid" aria-hidden="true"></div>
+      <div class="scene-glow" aria-hidden="true"></div>
+      <div class="opening-copy cinematic">
+        <p class="opening-title">Feliz Año Nuevo,<br><em>mi amor.</em></p>
+        <p class="opening-year">2027</p>
+      </div>
+      <figure class="opening-image cinematic">
+        <img src="./recuerdo-collage.webp" alt="" fetchpriority="high" decoding="async">
+        <span class="image-grain" aria-hidden="true"></span>
+        <span class="image-edge" aria-hidden="true"></span>
+      </figure>
+      <div class="opening-bottom" aria-hidden="true">
+        <span class="grid-marker"><i></i><i></i><i></i><i></i></span>
+        <span class="opening-line"></span>
+        <span class="grid-marker"><i></i><i></i><i></i><i></i></span>
+      </div>
+    </section>
 
-<section class="film" id="video"><div class="film-copy reveal"><p class="eyebrow">UN RECUERDO EN MOVIMIENTO</p><p class="pretitle">Dale al play</p><h2>Un instante<br><em>que vuelve a vivir.</em></h2><p>Hay momentos que merecen volver a reproducirse. Este es uno de ellos.</p></div><div class="film-frame reveal"><div class="film-label"><span>ARCHIVO PERSONAL</span><span>RECUERDO · 001</span></div><video src="./video-recuerdo.mp4" poster="./poster-recuerdo.webp" controls playsinline preload="none" aria-label="Video de un recuerdo compartido">Tu navegador no puede reproducir este video.</video><div class="film-footer"><span>REPRODUCIR CUANDO QUIERAS</span><span>♡</span></div></div></section>
+    <section class="letter-scene" id="carta">
+      <div class="letter-grid" aria-hidden="true"></div>
+      <article class="letter-copy">
+        <div class="letter-paragraph cinematic">
+          <p>Te escribo esta carta cuando nos conocimos en el patio de allá de la UNEXCA, cuando comenzaste a acosarme. Desde que nos vimos la primera vez cruzamos miradas; después pasó el tiempo sin vernos. Nuestros caminos ha llegado cuando te vi la primera vez y la segunda vez, a mí se me aceleró el corazón, cuando me hiciste caminar por todo el 23 de Enero y por un refresco jajaja 🤣, cuando te presenté a mis padres por primera vez, la primera vez que nos fuimos a la playa y la primera vez que te quedaste en mi casa.</p>
+        </div>
+        <div class="letter-paragraph cinematic">
+          <p>Cuando pasamos el cumpleaños de mi hermana, la primera foto juntos y el primer baile. Cuando pasó por primera vez mi cumpleaños, que nunca celebraba mi cumpleaños; cuando pasamos nuestra primera vez el 24 de diciembre, cuando te vi llorar el 24. Cuando me fui para Margarita, me dolió tanto que no estuvieras. Cuando llegó tu cumpleaños, sé que no la pasaste bien por mi culpa y todo, pero este año quiero celebrarlo y mejorarlo.</p>
+        </div>
+        <div class="letter-paragraph cinematic">
+          <p>Cuando pasamos Semana Santa juntos, para mí fue mi alegría que estuvieras conmigo; y cuando llegó el día que me dejaste, me dolió mucho perderte y todo lo malo que pasó. Y ahora que pasó el tiempo y esperar y esperar de estar juntos, cuando fue difícil con mis padres, todo y bueno muchas cosas que pasaron.</p>
+        </div>
+        <div class="letter-paragraph cinematic">
+          <p>Pero el lado bueno, amor, es pasar todo el tiempo contigo y tener mi futuro contigo. Tengo miedo de que al final me dejes y todo. Yo quiero que este año quiero durar contigo para siempre. Cada salida, lugar, cine, piscina, restaurante, lugar que estoy contigo me siento como y feliz. Sé que hay problemas, pero tu presencia yo lo valoro tanto y lo quiero.</p>
+        </div>
+        <div class="letter-paragraph cinematic">
+          <p>Cada enseñanza que nosotros hacemos es algo bueno, cada aprendizaje es algo nuevo para nosotros como pareja que somos. Sé que tu familia no te valora como yo lo hago. Quiero estar en los momentos felices y malos en tu vida, en la salud y en la enfermedad. Quiero estar para todos tus logros y metas. Es algo muy importante en la vida: la felicidad de mis padres y de los tuyos.</p>
+        </div>
+      </article>
+    </section>
 
-<section class="wish" id="deseo"><p class="eyebrow">UNA ÚLTIMA COSA</p><p class="date">31 · 12 · 2026 &nbsp; / &nbsp; 00:00</p><h2>Que el próximo año<br><em>nos encuentre eligiendo lo bonito.</em></h2><p class="wish-copy">Que tengamos paciencia para aprender, valentía para hablar, tiempo para disfrutar y ternura para cuidarnos. Que nunca nos falten motivos para reír, abrazarnos y crear recuerdos nuevos.</p><div class="wish-mark"><i></i>♡<i></i></div><p class="newyear">Feliz Año Nuevo <strong>2027</strong></p><small>CON CARIÑO, HOY Y EN LOS DÍAS QUE VIENEN</small></section>
-</main>
-<footer><b>♡ &nbsp; Una carta para guardar</b><span>HECHA CON TIEMPO, RECUERDOS Y CARIÑO</span><button id="share">Compartir esta carta ↗</button></footer>
-<dialog><div class="dlg-top"><span>RECUERDO <b id="count">01 / 03</b></span><button id="close" aria-label="Cerrar fotografía">×</button></div><div class="dlg-pic"><button class="prev" aria-label="Anterior">‹</button><img id="big" src="./recuerdo-collage.webp" alt=""></div><p class="dlg-caption" id="caption"></p><button class="next" aria-label="Siguiente">›</button></dialog>
-<script>
-(()=>{const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,stage=document.querySelector(".stage"),dialog=document.querySelector("dialog"),photos=[{src:"./recuerdo-collage.webp",alt:"Collage de recuerdos compartidos",caption:"Un año en pequeños fragmentos"},{src:"./navidad-sambil.webp",alt:"Dos personas junto a un árbol de Navidad",caption:"Una noche entre luces"},{src:"./manos-entrelazadas.webp",alt:"Dos manos entrelazadas",caption:"Seguir caminando juntos"}];let opened=false,index=0;const open=()=>{if(opened)return;opened=true;stage.classList.add("open");setTimeout(()=>document.querySelector("#carta").scrollIntoView({behavior:reduce?"auto":"smooth"}),reduce?0:720)};document.querySelector(".seal").addEventListener("click",open);document.querySelector(".open-link").addEventListener("click",open);
-const reveal=document.querySelectorAll(".reveal");if(!reduce&&"IntersectionObserver"in window){const ob=new IntersectionObserver((entries,obs)=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");obs.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -35px"});reveal.forEach(el=>ob.observe(el))}else reveal.forEach(el=>el.classList.add("visible"));
-const progress=document.querySelector(".progress");let frame=0;const update=()=>{if(frame)cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform="scaleX("+(max>0?scrollY/max:0)+")"})};addEventListener("scroll",update,{passive:true});addEventListener("resize",update);update();
-const show=i=>{index=(i+photos.length)%photos.length;document.querySelector("#big").src=photos[index].src;document.querySelector("#big").alt=photos[index].alt;document.querySelector("#caption").textContent=photos[index].caption;document.querySelector("#count").textContent=String(index+1).padStart(2,"0")+" / 03"};document.querySelectorAll("[data-photo]").forEach(b=>b.addEventListener("click",()=>{show(+b.dataset.photo);dialog.showModal()}));document.querySelector("#close").addEventListener("click",()=>dialog.close());document.querySelector(".prev").addEventListener("click",()=>show(index-1));document.querySelector(".next").addEventListener("click",()=>show(index+1));dialog.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(index-1);if(e.key==="ArrowRight")show(index+1)});
-document.querySelector("#share").addEventListener("click",async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href,text:"Una carta para cerrar el año"});else{await navigator.clipboard.writeText(location.href);document.querySelector("#share").textContent="Enlace copiado ✓"}}catch(e){if(e.name!=="AbortError")prompt("Copia el enlace:",location.href)}});
-})();
-</script>
-</body></html>
+    <section class="memory-scene" id="recuerdos" aria-label="Fotografías">
+      <div class="memory-grid" aria-hidden="true"></div>
+      <div class="memory-layout">
+        <figure class="memory-frame memory-frame-one cinematic">
+          <img src="./navidad-sambil.webp" alt="" loading="lazy" decoding="async">
+        </figure>
+        <figure class="memory-frame memory-frame-two cinematic">
+          <img src="./manos-entrelazadas.webp" alt="" loading="lazy" decoding="async">
+        </figure>
+        <figure class="memory-frame memory-frame-three cinematic">
+          <img src="./recuerdo-collage.webp" alt="" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="film-scene" id="video" aria-label="Video">
+      <div class="film-grid" aria-hidden="true"></div>
+      <figure class="film-frame cinematic">
+        <video src="./video-recuerdo.mp4" poster="./poster-recuerdo.webp" controls playsinline preload="none" aria-label="Video personal">
+          Tu navegador no admite la reproducción de video.
+        </video>
+      </figure>
+    </section>
+
+    <section class="closing-scene" id="final">
+      <div class="closing-grid" aria-hidden="true"></div>
+      <div class="closing-copy cinematic">
+        <p>Feliz Año Nuevo 2027, mi niña hermosa. Te amo mucho y eres la mejor en todo. Espero estar para ti para siempre.</p>
+      </div>
+      <span class="closing-emblem" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </section>
+  </main>
+</body>
+</html>
