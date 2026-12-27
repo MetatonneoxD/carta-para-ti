@@ -1,4 +1,4 @@
-name: Publish New Year Letter
+name: Build and deploy cinematic New Year experience
 
 on:
   push:
@@ -11,32 +11,35 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "new-year-letter-deploy"
+  group: new-year-cinematic-pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build-and-deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Prepare static site
-        run: |
-          mkdir -p _site
-          cp index.html favicon.svg main.js style.css \
-            manos-entrelazadas.webp navidad-sambil.webp poster-recuerdo.webp \
-            recuerdo-collage.webp video-recuerdo.mp4 \
-            ramita-botanica.svg sello-floral.svg _site/
-          touch _site/.nojekyll
-      - name: Upload static site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/checkout@v6
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          path: _site
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build Vite application
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: npm run build
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+      - name: Upload production build
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./dist
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
