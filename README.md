@@ -1,44 +1,51 @@
-# Un año guardado en una carta
+# Midnight to Morning — Feliz Año Nuevo 2027
 
-Carta digital interactiva para despedir el 31 de diciembre de 2026 y recibir 2027.
+Experiencia visual cinematográfica para despedir 2026 y recibir 2027. No es una carta tradicional: es una secuencia de escenas con scroll, fotografías, luz, grano sutil y un cierre descargable.
 
-## Archivos principales
+## Stack
+- Vite + React + TypeScript.
+- GSAP 3.15.1 + ScrollTrigger para parallax, reveals y línea de lectura.
+- Canvas ligero para partículas (se detiene fuera de viewport, al ocultar la pestaña y con `prefers-reduced-motion`).
+- CSS Grid como sistema de composición en desktop y móvil.
+- GitHub Pages mediante GitHub Actions.
 
-- `index.html`: contenido, estilos responsive y lógica de interacción.
-- `.github/workflows/deploy.yml`: despliegue automático en GitHub Pages.
-- Recursos visuales y multimedia en la raíz del repositorio.
+## Escenas
+1. Apertura nocturna del 31 de diciembre.
+2. Primer encuentro.
+3. Primeras veces y recuerdos.
+4. Distancia y aprendizajes.
+5. El lado bueno de compartir tiempo.
+6. Metas y aprendizajes como pareja.
+7. Galería de fotografías.
+8. Video enmarcado.
+9. Cierre de Año Nuevo.
 
-## Editar el contenido
+## Edición modular
+- `src/data/content.ts`: textos, títulos, orden de escenas, rutas y galería.
+- `src/assets/photos/`: fotografías WebP.
+- `src/assets/media/`: video fuente y póster.
+- `src/components/`: Canvas de partículas, motivos SVG, galería y postal.
+- `src/styles.css`: sistema de grids, paleta, tipografía y responsive.
+- `scripts/prepare-media.mjs`: copia video y póster a `public/media/` antes del build.
 
-Modifica `index.html` para cambiar los textos, capítulos, placeholders `[Nombre de quien recibe]` y `[Tu firma]`, títulos o elementos visuales.
+Para cambiar recursos, conserva los nombres `foto-01.webp` a `foto-10.webp`, `recuerdo.mp4` y `poster.webp`, o cambia las referencias correspondientes en `src/data/content.ts`.
 
-## Multimedia utilizada en la versión publicada
+## Build local
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```
 
-- `recuerdo-collage.webp`
-- `navidad-sambil.webp`
-- `manos-entrelazadas.webp`
-- `poster-recuerdo.webp`
-- `video-recuerdo.mp4`
+Node 22 o superior.
 
-Mantén los nombres o cambia las rutas en `index.html`. Las imágenes se cargan de forma diferida y el video usa póster, controles nativos, `playsinline` y `preload="none"`.
+## GitHub Pages
+Cada push a `main` instala dependencias, prepara multimedia, ejecuta `tsc -b` y `vite build`, y publica `dist/` con GitHub Pages. La ruta base Vite se deriva automáticamente de `GITHUB_REPOSITORY`.
 
-## Publicación
+URL: https://metatonneoxd.github.io/carta-para-ti/
 
-El workflow prepara una carpeta estática `_site` y publica con GitHub Pages en cada push a `main`. También admite ejecución manual desde **Actions**.
+No hay fecha de expiración programada: permanecerá publicada mientras el repositorio y GitHub Pages estén habilitados.
 
-Dirección esperada: https://metatonneoxd.github.io/carta-para-ti/
-
-La página no tiene fecha de expiración automática: seguirá disponible mientras el repositorio y GitHub Pages permanezcan habilitados.
-
-## Accesibilidad y rendimiento
-
-- Diseño responsive con prioridad móvil.
-- Revelado progresivo mediante `IntersectionObserver`.
-- Respeta `prefers-reduced-motion`.
-- Galería ampliable con controles de teclado.
-- Video responsive con controles nativos.
-- Sin cuenta regresiva ni elementos ocultos.
- 
-## Nota sobre el álbum
-
-La página publicada utiliza las tres fotografías y el video que ya estaban en el repositorio. Las diez fotografías del paquete de trabajo local están conservadas en el ZIP compartido en esta conversación; aún no se transfirieron al repositorio.
+## Texto y privacidad
+Los textos de las escenas se basan en el mensaje original proporcionado para este proyecto, conservando sus recuerdos y retirando los apodos/nombres propios para respetar la especificación. Los medios pertenecen al material que se compartió para la experiencia. El repositorio es público: todos los recursos y textos que subas estarán accesibles desde internet.
