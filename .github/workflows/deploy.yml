@@ -25,22 +25,18 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Prepare static site
+        run: |
+          mkdir -p _site
+          cp index.html favicon.svg main.js style.css \
+            manos-entrelazadas.webp navidad-sambil.webp poster-recuerdo.webp \
+            recuerdo-collage.webp video-recuerdo.mp4 \
+            ramita-botanica.svg sello-floral.svg _site/
+          touch _site/.nojekyll
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
-          exclude: |
-            .git
-            .github
-            node_modules
-            src
-            media-base64
-            package.json
-            package-lock.json
-            tsconfig*.json
-            vite.config.ts
-            README.md
-            AGENTS.md
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
