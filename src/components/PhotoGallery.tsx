@@ -22,7 +22,7 @@ export function PhotoGallery() {
 
   return <>
     <div className="photo-grid" role="group" aria-label="Galería de fotografías">
-      {photos.map((photo,index)=><button type="button" className={`photo-tile photo-tile-${index+1}`} key={photo.src} data-reveal onClick={()=>setActiveIndex(index)} aria-label={`Ampliar fotografía ${index+1}`}>
+      {photos.map((photo,index)=><button type="button" className={`photo-tile photo-tile-${index+1}`} key={index} data-reveal onClick={()=>setActiveIndex(index)} aria-label={`Ampliar fotografía ${index+1}`}>
         <span className="photo-tile-frame" aria-hidden="true"/>
         <img src={photo.src} alt={photo.alt} width="810" height="1080" loading="lazy" decoding="async"/>
         <span className="photo-tile-index" aria-hidden="true">{String(index+1).padStart(2,"0")}</span>
