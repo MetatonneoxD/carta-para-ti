@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./styles.css";
+import "./cinematic-extras.css";
 
 type BoundaryState = { hasError: boolean };
 
@@ -23,7 +24,7 @@ class AppErrorBoundary extends React.Component<React.PropsWithChildren, Boundary
           <div className="boot-recovery-grid" aria-hidden="true" />
           <div className="boot-recovery-copy">
             <span>31 · XII · 2026</span>
-            <h1>Feliz Año Nuevo</h1>
+            <h1>Una noche para recordar</h1>
             <strong>2027</strong>
           </div>
           <img src={`${import.meta.env.BASE_URL}cover.webp`} alt="" />

@@ -4,8 +4,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AtmosphereCanvas } from "./components/AtmosphereCanvas";
 import { DecorativeGrid, EightPointStar, FilmPerforation, GridSeal, OrbitLines } from "./components/Decorative";
 import { PhotoGallery } from "./components/PhotoGallery";
+import { MemoryCards } from "./components/MemoryCards";
+import { SceneControls } from "./components/SceneControls";
 import { PostcardButton } from "./components/PostcardButton";
-import { content, photos, scenes } from "./data/content";
+import { content, moments, photos, scenes } from "./data/content";
 
 function App() {
   const appRef = useRef<HTMLDivElement | null>(null);
@@ -97,7 +99,10 @@ function App() {
           <span>31 / 12 / 26</span>
         </a>
         <div className="header-date">{content.date}</div>
-        <span className="header-year">{content.year}</span>
+        <div className="header-actions">
+          <SceneControls audioSrc={content.ambientAudioSrc} />
+          <span className="header-year">{content.year}</span>
+        </div>
       </header>
 
       <main id="contenido">
@@ -117,9 +122,10 @@ function App() {
               <p className="hero-eyebrow"><span /> FIN DE AÑO <span /></p>
               <h1 className="hero-title">{content.title}</h1>
               <div className="hero-year">{content.year}</div>
+              <p className="hero-subline">{content.heroNote}</p>
             </div>
             <figure className="hero-image-frame" data-reveal>
-              <img className="hero-photo" src={photos[2].src} alt={photos[2].alt} width="810" height="1080" fetchPriority="high" decoding="async" />
+              <img className="hero-photo" src={photos[2].src} alt={photos[2].alt} width="720" height="960" fetchPriority="high" decoding="async" />
               <span className="hero-image-corner corner-a" aria-hidden="true" />
               <span className="hero-image-corner corner-b" aria-hidden="true" />
               <span className="hero-image-grain" aria-hidden="true" />
@@ -132,10 +138,11 @@ function App() {
             <OrbitLines className="hero-orbit" />
             <span className="hero-endmark" aria-hidden="true"><i /><i /><i /><i /></span>
           </div>
+          <span className="hero-enter-caption">UNA NOCHE PARA MIRAR LO VIVIDO SIN PRISA</span>
           <div className="hero-bottom-grid" aria-hidden="true"><span /><i /><span /></div>
         </section>
 
-        <section className="story-sequence" aria-label="Recuerdos del año">
+        <section className="story-sequence" aria-label="Escenas de un año compartido">
           {scenes.map((scene, sceneIndex) => (
             <section key={scene.id} className={`story-scene tone-${scene.tone} ${sceneIndex % 2 === 1 ? "scene-reverse" : ""}`} id={scene.id}>
               <DecorativeGrid className="section-grid" />
@@ -155,7 +162,7 @@ function App() {
                 <div className={`story-media story-media-${scene.photos.length}`}>
                   {scene.photos.map((photoIndex, imageIndex) => (
                     <figure className={`story-photo story-photo-${imageIndex + 1}`} key={`${scene.id}-${photoIndex}`} data-reveal data-parallax>
-                      <img src={photos[photoIndex].src} alt={photos[photoIndex].alt} width="810" height="1080" loading="lazy" decoding="async" />
+                      <img src={photos[photoIndex].src} alt={photos[photoIndex].alt} width="720" height="960" loading="lazy" decoding="async" />
                       <span className="photo-frame-lines" aria-hidden="true" />
                       <span className="photo-frame-glow" aria-hidden="true" />
                     </figure>
@@ -167,24 +174,26 @@ function App() {
           ))}
         </section>
 
+        <MemoryCards items={moments} />
+
         <section className="gallery-scene tone-gallery" id="recuerdos">
           <DecorativeGrid className="section-grid" />
           <div className="gallery-light scene-light-wash" aria-hidden="true" />
           <div className="gallery-head" data-reveal>
-            <span className="gallery-date">31 · XII · 2026</span>
-            <h2>Feliz Año Nuevo<br /><em>{content.year}</em></h2>
+            <span className="gallery-date">{content.date}</span>
+            <h2>{content.galleryTitle}<br /><em>{content.year}</em></h2>
             <span className="gallery-head-rule" aria-hidden="true"><i /><EightPointStar /><i /></span>
           </div>
           <PhotoGallery />
           <div className="gallery-bottom-ornament" aria-hidden="true"><span /><i /><span /></div>
         </section>
 
-        <section className="film-scene" id="video" aria-label="Video">
+        <section className="film-scene" id="video" aria-label="Video de recuerdos">
           <DecorativeGrid className="section-grid" />
           <div className="film-halo" aria-hidden="true" />
           <div className="film-frame" data-reveal>
             <FilmPerforation className="film-perforation-top" />
-            <video className="memory-video" src={content.videoSrc} poster={content.videoPoster} controls playsInline preload="none" width="1080" height="1920" aria-label="Video personal de recuerdos">
+            <video className="memory-video" src={content.videoSrc} poster={content.videoPoster} controls playsInline preload="none" width="1024" height="576" aria-label="Video personal de recuerdos">
               Tu navegador no puede reproducir este video.
             </video>
             <FilmPerforation className="film-perforation-bottom" />

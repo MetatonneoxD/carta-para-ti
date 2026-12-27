@@ -11,34 +11,36 @@ import photo10 from "../assets/photos/foto-10.webp";
 
 export const photos = [
   { src: photo01, alt: "Una fotografía compartida durante un paseo." },
-  { src: photo02, alt: "Dos personas junto al mar." },
-  { src: photo03, alt: "Un momento compartido entre luces cálidas." },
-  { src: photo04, alt: "Un recuerdo enmarcado en un collage ilustrado." },
-  { src: photo05, alt: "Una fotografía al aire libre." },
-  { src: photo06, alt: "Dos personas compartiendo un momento frente a un espejo." },
-  { src: photo07, alt: "Un abrazo bajo la decoración de Navidad." },
-  { src: photo08, alt: "Un momento compartido frente a un árbol iluminado." },
-  { src: photo09, alt: "Una fotografía en un espacio decorado para diciembre." },
-  { src: photo10, alt: "Un primer plano de un momento compartido." }
+  { src: photo02, alt: "Dos personas compartiendo un momento junto al mar." },
+  { src: photo03, alt: "Un recuerdo entre luces cálidas y globos." },
+  { src: photo04, alt: "Una composición de recuerdos y fotografías." },
+  { src: photo05, alt: "Una selfie al aire libre." },
+  { src: photo06, alt: "Dos personas sentadas juntas frente a un espejo." },
+  { src: photo07, alt: "Un abrazo junto a la decoración de Navidad." },
+  { src: photo08, alt: "Una fotografía entre luces y decoración navideña." },
+  { src: photo09, alt: "Un momento compartido junto a un árbol iluminado." },
+  { src: photo10, alt: "Un instante de cariño capturado de cerca." }
 ] as const;
 
 export const scenes = [
   {
     id: "primer-encuentro",
     index: "01",
-    title: "Desde que nos vimos la primera vez cruzamos miradas",
+    title: "Todo empezó con una mirada.",
     paragraphs: [
-      "Cuando nos conocimos en el patio de [el lugar donde nos conocimos], cuando comenzaste a acosarme. Desde que nos vimos la primera vez cruzamos miradas, desde que pasó el tiempo sin vernos. Nuestros caminos se cruzaron cuando te vi la primera vez y la segunda vez, a mí se me aceleró el corazón, cuando me hiciste caminar por todo [el barrio] por un refresco jajaja 🤣, cuando te presenté a mis padres por primera vez, la primera vez que nos fuimos a la playa y la primera vez que te quedaste en mi casa."
+      "Todavía guardo aquel primer encuentro en el patio donde nos conocimos. La primera vez que cruzamos miradas, el tiempo que pasó sin vernos y aquella segunda vez en la que sentí que el corazón se me aceleraba.",
+      "También recuerdo la caminata que parecía interminable por un simple refresco. Después llegaron otras primeras veces: presentarte a mi familia, conocer la playa juntos y tenerte por primera vez en casa."
     ],
-    photos: [0, 1, 4],
+    photos: [0, 4, 1],
     tone: "night"
   },
   {
     id: "primeras-veces",
     index: "02",
-    title: "La primera foto juntos y el primer baile",
+    title: "Las primeras veces se volvieron recuerdos.",
     paragraphs: [
-      "Cuando pasamos el cumpleaños de mi hermana, la primera foto juntos y el primer baile. Cuando pasó por primera vez mi cumpleaños, que nunca celebraba mi cumpleaños. Cuando pasamos nuestra primera vez el 24 de diciembre, cuando te vi llorar el 24. Cuando me fui de viaje, me dolió tanto que no estuvieras. Cuando llegó tu cumpleaños, sé que no la pasaste bien por mi culpa y todo, pero este año quiero celebrarlo y mejorarlo."
+      "Compartimos el cumpleaños de mi hermana, llegó nuestra primera fotografía y también nuestro primer baile. Después llegó mi cumpleaños, una fecha que casi nunca celebraba, y pudimos vivirlo de una manera distinta.",
+      "Nuestro primer 24 de diciembre juntos también se quedó conmigo. Recuerdo tus lágrimas y lo mucho que me dolió tener que viajar lejos y no tenerte cerca. Sé que tu cumpleaños no fue como merecía por cosas que hice; este año quiero cuidarlo y celebrarlo mejor."
     ],
     photos: [2, 3, 6],
     tone: "paper"
@@ -46,9 +48,10 @@ export const scenes = [
   {
     id: "distancia",
     index: "03",
-    title: "Me dolió mucho perderte",
+    title: "Hubo días que nos enseñaron a extrañarnos.",
     paragraphs: [
-      "Cuando pasamos Semana Santa juntos, para mí fue mi alegría que estuvieras conmigo. Y cuando llegó el día que me dejaste, me dolió mucho perderte y todo lo malo que pasó. Y ahora que pasó el tiempo y esperar y esperar de estar juntos, cuando fue difícil con mis padres, todo y bueno muchas cosas que pasaron."
+      "La Semana Santa que compartimos fue una alegría para mí. Después llegaron momentos difíciles, la distancia y el dolor de sentir que podía perderte. También hubo situaciones complicadas alrededor de nosotros y con nuestras familias.",
+      "No quiero fingir que todo fue sencillo. Hubo cosas que dolieron y que todavía nos toca comprender, pero también hubo tiempo para pensar, aprender y volver a encontrar la manera de acercarnos."
     ],
     photos: [5, 7],
     tone: "wine"
@@ -56,9 +59,10 @@ export const scenes = [
   {
     id: "lado-bueno",
     index: "04",
-    title: "El lado bueno",
+    title: "Lo bonito está en cada momento contigo.",
     paragraphs: [
-      "Pero el lado bueno es pasar todo el tiempo contigo y tener mi futuro contigo. Tengo miedo de que al final me dejes y todo. Yo quiero que este año duremos juntos para siempre. Cada salida, lugar, cine, piscina, restaurante, lugar que estoy contigo me siento feliz. Sé que hay problemas, pero tu presencia yo lo valoro tanto y lo quiero."
+      "El lado bueno es compartir el tiempo contigo y poder imaginar un futuro juntos. A veces tengo miedo de que nuestros caminos vuelvan a separarse, pero también tengo muchas ganas de seguir construyendo algo bonito, con paciencia y cuidado.",
+      "Cada salida al cine, a la piscina, a un restaurante o simplemente a cualquier lugar se convierte en un recuerdo especial. Sé que tenemos problemas, pero valoro muchísimo tu presencia y todo lo que compartimos."
     ],
     photos: [7, 8, 9],
     tone: "mocha"
@@ -66,23 +70,80 @@ export const scenes = [
   {
     id: "aprendizajes",
     index: "05",
-    title: "Cada aprendizaje es algo nuevo para nosotros como pareja",
+    title: "Todavía tenemos mucho por aprender.",
     paragraphs: [
-      "Cada enseñanza que nosotros hacemos es algo bueno. Cada aprendizaje es algo nuevo para nosotros como pareja que somos. Sé que tu familia no te valora como yo lo hago. Quiero estar en los momentos felices y malos en tu vida, en la salud y en la enfermedad. Quiero estar para todos tus logros y metas. Es algo muy importante en la vida: la felicidad de mis padres y de los tuyos."
+      "Cada enseñanza y cada aprendizaje nos ayudan a crecer como pareja. Quiero que sepas cuánto valoro lo que eres, tus esfuerzos, tus metas y todo lo que sueñas conseguir.",
+      "Quiero acompañarte en los momentos felices y en los difíciles, apoyarte en tus logros y estar presente cuando la vida no sea tan sencilla. También deseo que podamos cuidar la felicidad de nuestras familias y la nuestra."
     ],
     photos: [0, 2, 9],
     tone: "sage"
   }
 ] as const;
 
+export type MemoryMoment = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  detail: string;
+  symbol: string;
+};
+
+export const moments: MemoryMoment[] = [
+  {
+    id: "miradas",
+    eyebrow: "EL PRINCIPIO",
+    title: "Aquella mirada",
+    detail: "Un encuentro sencillo, un tiempo sin vernos y una segunda mirada que hizo que el corazón se acelerara.",
+    symbol: "✧"
+  },
+  {
+    id: "refresco",
+    eyebrow: "UNA ANÉCDOTA",
+    title: "El refresco",
+    detail: "Una caminata larguísima por algo tan pequeño. De esos recuerdos que todavía consiguen sacarnos una sonrisa.",
+    symbol: "✳"
+  },
+  {
+    id: "fotografia",
+    eyebrow: "UNA PRIMERA VEZ",
+    title: "La primera foto",
+    detail: "La primera fotografía juntos, el primer baile y la emoción de empezar a guardar instantes compartidos.",
+    symbol: "◇"
+  },
+  {
+    id: "diciembre",
+    eyebrow: "UNA FECHA",
+    title: "24 de diciembre",
+    detail: "Una noche llena de emociones que permanece en la memoria por todo lo que significó estar cerca.",
+    symbol: "✦"
+  },
+  {
+    id: "semana-santa",
+    eyebrow: "UN MOMENTO FELIZ",
+    title: "Semana Santa",
+    detail: "Unos días compartidos que se sintieron como una alegría inmensa y que todavía merecen ser recordados.",
+    symbol: "❋"
+  },
+  {
+    id: "salidas",
+    eyebrow: "LO COTIDIANO",
+    title: "Cualquier salida",
+    detail: "El cine, la piscina, un restaurante o una vuelta sin plan: lo especial siempre fue compartirlo.",
+    symbol: "✧"
+  }
+];
+
 export const content = {
   date: "31 · XII · 2026",
   year: "2027",
-  title: "Feliz Año Nuevo",
-  closingTitle: "Feliz Año Nuevo",
-  closingNote: "Te amo mucho y eres la mejor en todo. Espero estar para ti para siempre.",
+  title: "Una noche para recordar.",
+  heroNote: "Una última noche para mirar lo vivido, guardar lo bonito y recibir todo lo que todavía podemos construir.",
+  galleryTitle: "Los instantes que se quedaron.",
+  closingTitle: "Que lo que viene nos encuentre juntos.",
+  closingNote: "Te amo mucho. Eres una persona increíble. Gracias por cada momento; quiero seguir acompañándote, apoyándote y celebrando tus metas.",
   videoSrc: `${import.meta.env.BASE_URL}media/recuerdo.mp4`,
-  videoPoster: `${import.meta.env.BASE_URL}media/poster.webp`
+  videoPoster: `${import.meta.env.BASE_URL}media/poster.webp`,
+  ambientAudioSrc: null as string | null
 };
 
 export type Photo = (typeof photos)[number];

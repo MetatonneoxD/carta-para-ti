@@ -1,51 +1,67 @@
-# Midnight to Morning — Feliz Año Nuevo 2027
+# Midnight to Morning — Una noche para recordar
 
-Experiencia visual cinematográfica para despedir 2026 y recibir 2027. No es una carta tradicional: es una secuencia de escenas con scroll, fotografías, luz, grano sutil y un cierre descargable.
+Experiencia cinematográfica e interactiva para despedir 2026 y recibir 2027. La composición se construye como una secuencia de escenas y recuerdos, no como una carta tradicional.
 
 ## Stack
 - Vite + React + TypeScript.
-- GSAP 3.15.1 + ScrollTrigger para parallax, reveals y línea de lectura.
-- Canvas ligero para partículas (se detiene fuera de viewport, al ocultar la pestaña y con `prefers-reduced-motion`).
-- CSS Grid como sistema de composición en desktop y móvil.
-- GitHub Pages mediante GitHub Actions.
+- GSAP + ScrollTrigger para desplazamiento narrativo, parallax, reveals y progreso.
+- Canvas ligero para partículas; se limita a elementos pequeños y se pausa fuera de viewport o con la pestaña oculta.
+- CSS Grid, WebP y media diferida.
+- GitHub Pages con GitHub Actions.
 
 ## Escenas
 1. Apertura nocturna del 31 de diciembre.
 2. Primer encuentro.
-3. Primeras veces y recuerdos.
+3. Primeras experiencias y fechas importantes.
 4. Distancia y aprendizajes.
-5. El lado bueno de compartir tiempo.
-6. Metas y aprendizajes como pareja.
-7. Galería de fotografías.
-8. Video enmarcado.
-9. Cierre de Año Nuevo.
+5. Interludio de recuerdos interactivos con tarjetas flip.
+6. Galería mosaico con lightbox.
+7. Escena independiente de video, sin texto superpuesto.
+8. Cierre de Año Nuevo con postal descargable.
 
-## Edición modular
-- `src/data/content.ts`: textos, títulos, orden de escenas, rutas y galería.
-- `src/assets/photos/`: fotografías WebP.
-- `src/assets/media/`: video fuente y póster.
-- `src/components/`: Canvas de partículas, motivos SVG, galería y postal.
-- `src/styles.css`: sistema de grids, paleta, tipografía y responsive.
-- `scripts/prepare-media.mjs`: copia video y póster a `public/media/` antes del build.
+## Editar textos y orden
+Todo el texto principal se encuentra en `src/data/content.ts`:
+- `content`: título, texto de apertura, cierre, fecha, rutas de medios y audio opcional.
+- `scenes`: cada capítulo con su texto, selección de fotos y tono visual.
+- `moments`: contenido de las tarjetas de recuerdos.
 
-Para cambiar recursos, conserva los nombres `foto-01.webp` a `foto-10.webp`, `recuerdo.mp4` y `poster.webp`, o cambia las referencias correspondientes en `src/data/content.ts`.
+Usa placeholders neutros en lugar de nombres o apodos. No hay cuenta regresiva ni elementos ocultos.
 
-## Build local
+## Sustituir recursos
+- Fotografías: `src/assets/photos/foto-01.webp` a `foto-10.webp`.
+- Video: `src/assets/media/recuerdo.mp4`.
+- Póster: `src/assets/media/poster.webp`.
+- Audio opcional: añade `public/media/ambiente.mp3` y asigna `ambientAudioSrc: "media/ambiente.mp3"` en `content.ts`.
+
+Mantén los nombres o cambia las importaciones correspondientes. Las imágenes de escenas usan lazy loading y el video usa poster, playsInline y preload none.
+
+## Ejecutar localmente
+Requiere Node.js 22 o posterior.
+
 ```bash
 npm install
 npm run dev
+npm run typecheck
 npm run build
 npm run preview
 ```
 
-Node 22 o superior.
-
 ## GitHub Pages
-Cada push a `main` instala dependencias, prepara multimedia, ejecuta `tsc -b` y `vite build`, y publica `dist/` con GitHub Pages. La ruta base Vite se deriva automáticamente de `GITHUB_REPOSITORY`.
+Cada push a `main` ejecuta instalación, TypeScript, build Vite y publicación del directorio `dist/`. `vite.config.ts` calcula el `base` a partir de `GITHUB_REPOSITORY`.
 
-URL: https://metatonneoxd.github.io/carta-para-ti/
+URL pública: https://metatonneoxd.github.io/carta-para-ti/
 
-No hay fecha de expiración programada: permanecerá publicada mientras el repositorio y GitHub Pages estén habilitados.
+GitHub Pages no expira la publicación el 6 de enero; permanecerá activa mientras el repositorio y Pages continúen habilitados.
 
-## Texto y privacidad
-Los textos de las escenas se basan en el mensaje original proporcionado para este proyecto, conservando sus recuerdos y retirando los apodos/nombres propios para respetar la especificación. Los medios pertenecen al material que se compartió para la experiencia. El repositorio es público: todos los recursos y textos que subas estarán accesibles desde internet.
+## Skills de OpenCode
+En `.opencode/skills/` se incluyen las skills de referencia:
+- `find-skills`
+- `frontend-design`
+- `web-animation-design`
+- `vercel-react-best-practices`
+- `web-design-guidelines`
+
+Estas skills orientan el diseño editorial, el rendimiento, la accesibilidad, la arquitectura de React y el uso responsable de movimiento.
+
+## Privacidad
+El repositorio es público. Las fotografías, el video y los textos incluidos se publicarán de forma accesible desde internet. Comprueba que cuentas con autorización para compartir esos recuerdos.

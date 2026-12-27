@@ -1,4 +1,4 @@
-name: Deploy Noche de Diciembre
+name: Deploy cinematic New Year experience
 
 on:
   push:
@@ -11,50 +11,37 @@ permissions:
   id-token: write
 
 concurrency:
-  group: noche-de-diciembre-pages
+  group: github-pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}noche-de-diciembre/
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Assemble the standalone experience
-        run: |
-          rm -rf _site
-          mkdir -p _site/noche-de-diciembre/assets
-          cp noche-de-diciembre/index.html noche-de-diciembre/styles.css noche-de-diciembre/motion.js noche-de-diciembre/favicon.svg _site/noche-de-diciembre/
-          cp navidad-sambil.webp recuerdo-collage.webp manos-entrelazadas.webp poster-recuerdo.webp video-recuerdo.mp4 _site/noche-de-diciembre/assets/
-          touch _site/.nojekyll
-          cat > _site/index.html <<'EOF'
-          <!doctype html>
-          <html lang="es">
-          <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width,initial-scale=1">
-            <meta http-equiv="refresh" content="0; url=./noche-de-diciembre/">
-            <link rel="canonical" href="./noche-de-diciembre/">
-            <title>Feliz Año Nuevo 2027</title>
-          </head>
-          <body style="margin:0;min-height:100vh;background:#101b17;color:#f0e8d9;font:16px Georgia,serif;display:grid;place-items:center">
-            <p>La experiencia de Navidad y Fin de Año está en <a style="color:#d5bd88" href="./noche-de-diciembre/">Feliz Año Nuevo 2027</a>.</p>
-          </body>
-          </html>
-          EOF
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
-
-      - name: Upload static site
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          path: ./_site
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Type check and build React application
+        run: npm run build
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
 
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
