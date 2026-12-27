@@ -1,0 +1,71 @@
+/* Missing section shell and color treatments fixed here. */
+:root{
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, system-ui, sans-serif;
+}
+.scene{
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  min-height:900px;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  align-items:center;
+  padding:142px var(--gutter) 112px;
+  overflow:hidden;
+}
+.scene-paper{
+  color:var(--mocha);
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.46),transparent 42%),
+    linear-gradient(135deg,#e3e7d7 0%,#cac8ab 100%);
+}
+.scene-paper .scene-copy h2 em{color:var(--wine)}
+.scene-night{
+  color:var(--paper);
+  background:
+    radial-gradient(ellipse at 78% 50%,rgba(100,41,47,.32),transparent 45%),
+    linear-gradient(135deg,#131311 0%,#332928 100%);
+}
+.scene-wine{
+  color:var(--paper);
+  background:
+    radial-gradient(ellipse at 18% 82%,rgba(187,92,31,.18),transparent 40%),
+    linear-gradient(145deg,#332928 0%,#64292f 62%,#332928 100%);
+}
+.scene-sage{
+  color:var(--night);
+  background:
+    radial-gradient(ellipse at 82% 60%,rgba(227,231,215,.45),transparent 42%),
+    linear-gradient(135deg,#aeb7a6,#cac8ab);
+}
+.scene{
+  min-height:900px;
+}
+.scene-grid{
+  width:100%;
+  min-width:0;
+}
+.scene-copy{min-width:0}
+.scene-copy p{overflow-wrap:break-word}
+.scene-meta,.scene-footer{z-index:4}
+.photo-cluster{width:100%;min-width:0}
+.memory-photo img,.gallery-photo img,.learning-photo img{display:block}
+.video-scene{color:var(--paper)}
+.gallery{color:var(--mocha)}
+@media(max-width:980px){
+  .scene{min-height:800px;padding:120px 5vw 96px}
+}
+@media(max-width:680px){
+  .scene{
+    display:grid;
+    min-height:0;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    padding:91px 25px 82px;
+  }
+  .scene-grid{
+    grid-column:1/-1;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  .scene-grid.reverse .scene-copy{grid-column:1/-1;grid-row:1}
+  .scene-grid.reverse .photo-cluster{grid-column:1/-1;grid-row:2}
+}
